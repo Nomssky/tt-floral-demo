@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tt.floral | Freelance Florist in Denver, CO | Concept Demo</title>
+<meta name="description" content="A concept website for tt.floral, the freelance florist practice of Taylor Tolibas in Denver, Colorado. Demo only, not the official site.">
+<meta name="theme-color" content="#F3EEE2">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/InstrumentSerif-roman.woff2") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/InstrumentSerif-italic.woff2") format("woff2")}
+@font-face{font-family:"Karla";font-style:normal;font-weight:400 800;font-display:swap;src:url("assets/fonts/karla-normal.woff2") format("woff2")}
+@font-face{font-family:"Karla";font-style:italic;font-weight:400 800;font-display:swap;src:url("assets/fonts/karla-italic.woff2") format("woff2")}
+
+:root{
+  --paper:#F3EEE2;
+  --paper-2:#EAE3D1;
+  --cream:#FBF6EC;
+  --ink:#1F2A22;
+  --moss:#2C3B2F;
+  --moss-deep:#18231C;
+  --body:#3B4037;
+  --muted:#575C4F;
+  --clay:#9E4A26;
+  --clay-deep:#83401F;
+  --gold:#D9A441;
+  --gold-soft:#E7C68E;
+  --line:rgba(31,42,34,.16);
+  --line-strong:rgba(31,42,34,.34);
+  --on-dark:#F2ECDF;
+  --on-dark-muted:#C4C2B1;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Karla","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,4.4vw,64px);
+  --max:1440px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}
+ul{margin:0;padding:0;list-style:none}
+::selection{background:var(--clay);color:var(--cream)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.contact :focus-visible,.footer :focus-visible{outline-color:var(--gold-soft)}
+
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:var(--ink);color:var(--cream);padding:12px 18px;text-decoration:none;font-size:13px;letter-spacing:.06em}
+.skip:focus{top:12px}
+
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+
+/* Demo banner */
+.demo-banner{
+  background:var(--clay);
+  color:var(--cream);
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  line-height:1.45;
+  padding:9px 16px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  text-align:center;
+}
+.demo-banner .tag{
+  flex:none;
+  background:var(--cream);
+  color:var(--clay-deep);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.14em;
+  padding:2px 7px 1px;
+}
+
+/* Header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(243,238,226,.94);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s ease;
+}
+.site-header.is-stuck{border-bottom-color:var(--line-strong)}
+.header-inner{
+  max-width:var(--max);
+  margin-inline:auto;
+  padding:11px var(--pad);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  min-height:48px;
+  text-decoration:none;
+  color:var(--ink);
+}
+.brand-name{font-family:var(--serif);font-size:2rem;line-height:1;letter-spacing:-.01em}
+.brand-name em{font-style:italic}
+.brand-sub{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  line-height:1.55;
+  color:var(--muted);
+  border-left:1px solid var(--line-strong);
+  padding-left:14px;
+}
+.header-right{display:flex;align-items:center;gap:28px}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a:not(.btn){
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--ink);
+}
+.nav a:not(.btn)::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:8px;
+  height:1px;
+  background:var(--clay);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .3s ease;
+}
+.nav a:not(.btn):hover::after,.nav a:not(.btn):focus-visible::after{transform:scaleX(1)}
+
+.menu-open{
+  display:none;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  padding:0 2px;
+  background:none;
+  border:0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.menu-open .bars{display:inline-flex;flex-direction:column;gap:5px;width:24px}
+.menu-open .bars i{display:block;height:1.5px;background:currentColor}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
+  padding:0 24px;
+  border:1px solid transparent;
+  border-radius:2px;
+  background:none;
+  font-family:var(--sans);
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+}
+.btn .arr{font-size:1.05em;line-height:1;transition:transform .25s ease}
+.btn:hover .arr{transform:translate(2px,-2px)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-dark:hover{background:var(--clay)}
+.btn-clay{background:var(--clay);color:var(--cream)}
+.btn-clay:hover{background:var(--cream);color:var(--ink)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:11.5px}
+.header-cta{white-space:nowrap}
+
+/* Hero */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(24px,4.2vw,68px);
+  align-items:stretch;
+  padding-top:clamp(18px,3vw,42px);
+}
+.hero-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(8px,2vw,28px) 0 clamp(16px,2.6vw,36px);
+}
+.eyebrow{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.17em;
+  line-height:1.6;
+  text-transform:uppercase;
+  color:var(--clay);
+}
+.eyebrow::before{
+  content:"";
+  flex:none;
+  width:26px;
+  height:1px;
+  margin-top:.8em;
+  background:currentColor;
+}
+.hero h1{
+  margin:20px 0 26px;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(3.35rem,13vw,4.7rem);
+  line-height:.9;
+  letter-spacing:-.015em;
+}
+.hero h1 em{font-style:italic}
+.lede{
+  max-width:44ch;
+  font-size:clamp(1rem,1.1vw,1.09rem);
+  line-height:1.68;
+  color:var(--body);
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 26px;
+  margin-top:32px;
+}
+.text-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  padding:0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--ink);
+  border-bottom:1px solid var(--line-strong);
+  transition:color .2s ease,border-color .2s ease;
+}
+.text-link .arr{transition:transform .25s ease}
+.text-link:hover{color:var(--clay);border-color:var(--clay)}
+.text-link:hover .arr{transform:translateY(3px)}
+
+.hero-figure{display:flex;flex-direction:column;justify-content:flex-end}
+.hero-figure img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/5;
+  max-height:760px;
+  object-fit:cover;
+  object-position:50% 55%;
+}
+.hero-figure figcaption{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  padding-top:11px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.05rem;
+  line-height:1.3;
+  color:var(--body);
+}
+.hero-figure figcaption span{
+  flex:none;
+  font-family:var(--sans);
+  font-style:normal;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--clay);
+}
+
+/* Fact bar */
+.factbar{
+  margin-top:clamp(36px,4.8vw,62px);
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.factbar div{padding:22px 26px 22px 0}
+.factbar div + div{padding-left:26px;border-left:1px solid var(--line)}
+.factbar dt{
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.factbar dd{
+  font-family:var(--serif);
+  font-size:clamp(1.2rem,1.55vw,1.5rem);
+  line-height:1.2;
+  color:var(--ink);
+}
+.factbar dd a{
+  display:inline-block;
+  padding:11px 0;
+  margin:-11px 0;
+  color:inherit;
+  text-decoration:underline;
+  text-decoration-color:var(--clay);
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+  transition:color .2s ease,text-decoration-color .2s ease;
+}
+.factbar dd a:hover{color:var(--clay);text-decoration-color:currentColor}
+
+/* Sections */
+.section{padding-block:clamp(72px,9vw,128px)}
+.section-head{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:22px 64px;
+  align-items:end;
+  margin-bottom:clamp(36px,4.6vw,60px);
+}
+.section-head .eyebrow{margin-bottom:18px}
+h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(2.5rem,5vw,4.7rem);
+  line-height:.95;
+  letter-spacing:-.012em;
+}
+h2 em{font-style:italic}
+.section-head > p{
+  justify-self:end;
+  max-width:42ch;
+  color:var(--body);
+  font-size:1.02rem;
+  line-height:1.68;
+  padding-bottom:4px;
+}
+
+/* Work gallery */
+.gallery{
+  columns:3;
+  column-gap:clamp(16px,2.3vw,34px);
+}
+.work-item{
+  break-inside:avoid;
+  margin-bottom:clamp(28px,3.4vw,46px);
+}
+.work-media{overflow:hidden;background:var(--paper-2)}
+.work-media img{
+  display:block;
+  width:100%;
+  height:auto;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .4s ease;
+}
+.work-item:hover .work-media img{transform:scale(1.025);filter:saturate(1.04)}
+.work-item figcaption{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  padding-top:11px;
+}
+.work-item .num{
+  flex:none;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.14em;
+  color:var(--clay);
+  padding-top:2px;
+}
+.work-item .cap{
+  font-family:var(--serif);
+  font-size:1.32rem;
+  line-height:1.15;
+  color:var(--ink);
+}
+.work-item .cap em{
+  display:block;
+  margin-top:4px;
+  font-family:var(--sans);
+  font-style:normal;
+  font-size:12px;
+  line-height:1.45;
+  letter-spacing:.02em;
+  color:var(--muted);
+}
+.work-foot{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px 24px;
+  margin-top:clamp(14px,2vw,26px);
+  padding-top:20px;
+  border-top:1px solid var(--line);
+}
+.work-foot p{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--body)}
+
+/* Interlude */
+.interlude{
+  background:var(--paper-2);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding-block:clamp(52px,6.5vw,94px);
+}
+.interlude .wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);
+  gap:clamp(28px,5vw,72px);
+  align-items:end;
+}
+.interlude figure img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:3/2;
+  object-fit:cover;
+}
+.interlude figcaption{
+  padding-top:10px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.05rem;
+  color:var(--body);
+}
+.interlude-copy .eyebrow{margin-bottom:16px}
+.interlude h2{font-size:clamp(2.15rem,3.6vw,3.5rem);line-height:.98;margin-bottom:18px}
+.interlude-copy p:not(.eyebrow){
+  max-width:40ch;
+  color:var(--body);
+  font-size:1rem;
+  line-height:1.7;
+}
+
+/* About */
+.about .wrap{
+  display:grid;
+  grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  gap:clamp(32px,6vw,96px);
+  align-items:center;
+}
+.about-figure img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1/1;
+  object-fit:cover;
+}
+.about-figure figcaption{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding-top:12px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.05rem;
+  color:var(--body);
+}
+.about-figure figcaption::before{
+  content:"";
+  flex:none;
+  width:9px;
+  height:9px;
+  background:var(--clay);
+}
+.about-copy .eyebrow{margin-bottom:22px}
+.about-copy blockquote{margin:0 0 26px}
+.about-copy blockquote p{
+  font-family:var(--serif);
+  font-size:clamp(2.05rem,3.4vw,3.35rem);
+  line-height:1.02;
+  letter-spacing:-.01em;
+  margin-bottom:12px;
+  max-width:16ch;
+}
+.about-copy blockquote cite{
+  display:inline-block;
+  font-style:normal;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.about-copy > p{
+  max-width:56ch;
+  margin-bottom:16px;
+  font-size:1.01rem;
+  line-height:1.72;
+  color:var(--body);
+}
+.about-copy > p a{
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-color:var(--clay);
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+.about-copy > p a:hover{color:var(--clay)}
+.facts{
+  margin-top:30px;
+  border-top:1px solid var(--line-strong);
+}
+.facts div{
+  display:grid;
+  grid-template-columns:140px minmax(0,1fr);
+  gap:16px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.facts dt{
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding-top:4px;
+}
+.facts dd{
+  font-family:var(--serif);
+  font-size:1.28rem;
+  line-height:1.28;
+  color:var(--ink);
+}
+
+/* Contact */
+.contact{
+  position:relative;
+  overflow:hidden;
+  background:var(--moss-deep);
+  color:var(--on-dark);
+  padding-block:clamp(72px,8.5vw,124px) clamp(56px,6vw,88px);
+}
+.contact::before{
+  content:"";
+  position:absolute;
+  right:-160px;
+  top:-180px;
+  width:560px;
+  height:560px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(158,74,38,.42),rgba(158,74,38,0) 66%);
+  pointer-events:none;
+}
+.contact .wrap{position:relative}
+.contact .eyebrow{color:var(--gold-soft);margin-bottom:20px}
+.contact h2{
+  color:var(--on-dark);
+  font-size:clamp(2.65rem,5.8vw,5.5rem);
+  line-height:.94;
+  max-width:15ch;
+  margin-bottom:clamp(36px,4.6vw,58px);
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(32px,5vw,80px);
+  align-items:start;
+}
+.contact-lead{
+  max-width:44ch;
+  font-size:1.04rem;
+  line-height:1.72;
+  color:var(--on-dark);
+  margin-bottom:28px;
+}
+.contact-lead a{color:var(--gold-soft);text-decoration-color:rgba(231,198,142,.5);text-underline-offset:3px}
+.contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.btn-email{
+  min-height:56px;
+  padding:0 26px;
+  text-transform:none;
+  letter-spacing:.02em;
+  font-size:clamp(.98rem,1.3vw,1.12rem);
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.copy-btn{
+  min-height:44px;
+  padding:0 2px;
+  margin-top:2px;
+  background:none;
+  border:0;
+  border-bottom:1px solid rgba(242,236,223,.38);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--on-dark-muted);
+  cursor:pointer;
+  transition:color .2s ease,border-color .2s ease;
+}
+.copy-btn:hover{color:var(--gold-soft);border-color:var(--gold-soft)}
+.copy-status{
+  min-height:1.5em;
+  font-size:.88rem;
+  line-height:1.5;
+  color:var(--gold-soft);
+  padding-top:4px;
+}
+.contact-panel{
+  border:1px solid rgba(242,236,223,.2);
+  background:rgba(255,255,255,.035);
+  padding:clamp(22px,2.6vw,34px);
+}
+.contact-panel h3{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(1.55rem,2vw,1.9rem);
+  line-height:1.1;
+  color:var(--on-dark);
+  margin-bottom:18px;
+}
+.contact-panel ul{display:grid;gap:14px}
+.contact-panel li{
+  position:relative;
+  padding-left:24px;
+  font-size:.97rem;
+  line-height:1.62;
+  color:var(--on-dark-muted);
+}
+.contact-panel li::before{
+  content:"";
+  position:absolute;
+  left:2px;
+  top:.55em;
+  width:8px;
+  height:8px;
+  border:1px solid var(--gold-soft);
+  border-radius:50%;
+}
+.contact-panel .panel-note{
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid rgba(242,236,223,.16);
+  font-size:.95rem;
+  line-height:1.6;
+  color:var(--on-dark-muted);
+}
+.contact-panel .panel-note a{
+  color:var(--on-dark);
+  text-decoration:underline;
+  text-decoration-color:var(--gold-soft);
+  text-underline-offset:3px;
+}
+.contact-panel .panel-note a:hover{color:var(--gold-soft)}
+
+/* Footer */
+.footer{background:var(--moss-deep);color:var(--on-dark);border-top:1px solid rgba(242,236,223,.15)}
+.footer .wrap{padding-top:clamp(40px,5vw,64px);padding-bottom:26px}
+.footer-top{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:36px 56px;
+  align-items:start;
+  padding-bottom:clamp(30px,4vw,46px);
+  border-bottom:1px solid rgba(242,236,223,.16);
+}
+.footer-mark{
+  display:inline-block;
+  font-family:var(--serif);
+  font-size:clamp(4.3rem,10.5vw,9.2rem);
+  line-height:.82;
+  letter-spacing:-.02em;
+  color:var(--on-dark);
+  text-decoration:none;
+}
+.footer-mark em{font-style:italic}
+.footer-cols{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  padding-top:8px;
+}
+.footer h4{
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold-soft);
+  margin-bottom:6px;
+}
+.footer-cols p{font-size:.93rem;line-height:1.55;color:var(--on-dark-muted);overflow-wrap:anywhere}
+.footer-cols a{
+  display:inline-block;
+  padding:11px 0;
+  color:var(--on-dark);
+  text-decoration:none;
+  border-bottom:1px solid rgba(242,236,223,.28);
+  transition:color .2s ease,border-color .2s ease;
+}
+.footer-cols a:hover{color:var(--gold-soft);border-color:var(--gold-soft)}
+.footer-bottom{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:10px 32px;
+  padding-top:22px;
+  font-size:12px;
+  line-height:1.65;
+  color:var(--on-dark-muted);
+}
+.footer-bottom strong{color:var(--on-dark);font-weight:700}
+.footer-bottom p{max-width:78ch}
+.footer-bottom .credit{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--on-dark-muted)}
+
+/* Mobile menu dialog */
+.menu{
+  width:100%;
+  max-width:none;
+  height:100%;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  background:var(--paper);
+  color:var(--ink);
+}
+.menu::backdrop{background:rgba(15,22,17,.55)}
+html:has(.menu[open]){overflow:hidden}
+.menu-inner{
+  min-height:100%;
+  max-width:640px;
+  margin-inline:auto;
+  padding:14px var(--pad) 30px;
+  display:flex;
+  flex-direction:column;
+}
+.menu-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line-strong);
+}
+.menu-title{font-family:var(--serif);font-size:1.9rem;line-height:1}
+.menu-close{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  padding:0 2px 0 12px;
+  background:none;
+  border:0;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.menu-close span{font-size:24px;line-height:1;font-weight:400}
+.menu nav{display:flex;flex-direction:column;margin:8px 0 auto}
+.menu nav a{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  min-height:68px;
+  padding:20px 0 16px;
+  border-bottom:1px solid var(--line);
+  text-decoration:none;
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,9vw,3rem);
+  line-height:1;
+}
+.menu nav a em{font-style:italic}
+.menu nav a .idx{
+  flex:none;
+  font-family:var(--sans);
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.15em;
+  color:var(--clay);
+}
+.menu-foot{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-top:26px}
+.menu-foot p{font-size:12.5px;line-height:1.6;color:var(--muted)}
+
+/* Reveal on scroll, only when JS is running */
+.js .will-reveal{opacity:0;transform:translateY(18px)}
+.js .will-reveal.is-in{
+  opacity:1;
+  transform:none;
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Responsive */
+@media (max-width:1080px){
+  .nav{gap:22px}
+  .header-right{gap:20px}
+}
+@media (max-width:920px){
+  .nav,.header-cta{display:none}
+  .menu-open{display:inline-flex}
+  .brand-sub{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);gap:26px}
+  .hero-copy{padding-top:10px}
+  .hero h1{font-size:clamp(3.6rem,13.5vw,6.4rem);margin:18px 0 22px}
+  .lede{max-width:52ch}
+  .hero-figure img{aspect-ratio:4/5;max-height:78vh;object-position:50% 58%}
+  .section-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .section-head > p{justify-self:start}
+  .gallery{columns:2}
+  .interlude .wrap{grid-template-columns:minmax(0,1fr)}
+  .interlude-copy p:not(.eyebrow){max-width:54ch}
+  .about .wrap{grid-template-columns:minmax(0,1fr)}
+  .about-figure{max-width:560px}
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+  .footer-top{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media (max-width:760px){
+  .factbar{grid-template-columns:minmax(0,1fr)}
+  .factbar div{padding:16px 0}
+  .factbar div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:620px){
+  .demo-banner{font-size:10.5px;letter-spacing:.07em;padding:8px 12px;gap:8px}
+  .gallery{columns:1}
+  .work-item{margin-bottom:30px}
+  .hero-figure figcaption{font-size:1rem}
+  .facts div{grid-template-columns:104px minmax(0,1fr);gap:12px}
+  .facts dd{font-size:1.18rem}
+  .footer-cols{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px}
+  .footer-bottom{flex-direction:column}
+  .btn-email{width:100%;padding:0 16px}
+}
+@media (max-width:360px){
+  .hero h1{font-size:3.15rem}
+  .brand-name{font-size:1.8rem}
+  .btn{padding:0 18px}
+  .btn-email{padding:0 12px;font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .js .will-reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="demo-banner" role="note">
+  <span class="tag">Demo</span>
+  <span>Concept demo, not the official website of tt.floral.</span>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="tt.floral, back to top">
+      <span class="brand-name">tt.<em>floral</em></span>
+      <span class="brand-sub">Taylor Tolibas<br>Denver, Colorado</span>
+    </a>
+    <div class="header-right">
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Selected work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Inquiries</a>
+      </nav>
+      <a class="btn btn-dark btn-sm header-cta" href="mailto:tntolibas@gmail.com?subject=Floral%20inquiry%20for%20tt.floral">Email Taylor <span class="arr" aria-hidden="true">↗</span></a>
+      <button class="menu-open" id="menu-open" type="button" aria-haspopup="dialog" aria-controls="menu">
+        Menu
+        <span class="bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="menu-inner">
+    <div class="menu-top">
+      <span class="menu-title" id="menu-title">tt.<em>floral</em></span>
+      <button class="menu-close" id="menu-close" type="button">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="#work"><span><em>Selected</em> work</span><span class="idx" aria-hidden="true">01</span></a>
+      <a href="#about"><span>About <em>Taylor</em></span><span class="idx" aria-hidden="true">02</span></a>
+      <a href="#contact"><span><em>Inquiries</em></span><span class="idx" aria-hidden="true">03</span></a>
+    </nav>
+    <div class="menu-foot">
+      <a class="btn btn-dark" href="mailto:tntolibas@gmail.com?subject=Floral%20inquiry%20for%20tt.floral">Email Taylor <span class="arr" aria-hidden="true">↗</span></a>
+      <p>Denver, Colorado · tntolibas@gmail.com</p>
+    </div>
+  </div>
+</dialog>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span>Freelance florist · Denver, Colorado</span></p>
+      <h1 id="hero-title">Flowers for<br>the whole<br><em>weekend.</em></h1>
+      <p class="lede">Wedding flowers and arrangements by Taylor Tolibas, a freelance florist in Denver. Garden ceremonies, mountain days, candlelit tables, and whatever the weather brings.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="mailto:tntolibas@gmail.com?subject=Floral%20inquiry%20for%20tt.floral">Email Taylor <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="text-link" href="#work">See the work <span class="arr" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="assets/hero-ceremony-aisle.webp" width="720" height="900" alt="Ceremony aisle lined with colorful flowers and tall blue stems beside rows of white chairs" fetchpriority="high">
+      <figcaption><span>No. 01</span> Ceremony aisle, 2026 wedding season</figcaption>
+    </figure>
+  </section>
+
+  <!-- Fact bar -->
+  <div class="wrap">
+    <dl class="factbar">
+      <div>
+        <dt>Based in</dt>
+        <dd>Denver, Colorado</dd>
+      </div>
+      <div>
+        <dt>Focus</dt>
+        <dd>Wedding florals and arrangements</dd>
+      </div>
+      <div>
+        <dt>On Instagram</dt>
+        <dd><a href="https://www.instagram.com/tt.floral/" target="_blank" rel="noopener">@tt.floral <span aria-hidden="true">↗</span></a></dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- Work -->
+  <section class="section wrap" id="work" aria-labelledby="work-title">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow"><span>01 / Selected work</span></p>
+        <h2 id="work-title">Recent work,<br><em>mostly flowers.</em></h2>
+      </div>
+      <p>Weddings, tables and arrangements from around Colorado, shared here as they were posted on Instagram. The captions are short, because the flowers do the talking.</p>
+    </div>
+
+    <div class="gallery">
+      <figure class="work-item reveal">
+        <div class="work-media">
+          <img src="assets/work-garden-arch.webp" width="720" height="900" loading="lazy" alt="Garden ceremony arch covered in white, blush and red flowers on a lawn with rows of white chairs">
+        </div>
+        <figcaption><span class="num">01</span><span class="cap">Garden ceremony<em>2026 wedding season</em></span></figcaption>
+      </figure>
+
+      <figure class="work-item reveal">
+        <div class="work-media">
+          <img src="assets/work-candlelit-table.webp" width="720" height="900" loading="lazy" alt="Candlelit reception table with burgundy, cream and yellow flowers in glass vessels">
+        </div>
+        <figcaption><span class="num">02</span><span class="cap">Candlelit tables<em>Burgundy, cream and a little gold</em></span></figcaption>
+      </figure>
+
+      <figure class="work-item reveal">
+        <div class="work-media">
+          <img src="assets/work-dahlia.webp" width="720" height="720" loading="lazy" alt="Close-up of a deep pink dahlia in bloom">
+        </div>
+        <figcaption><span class="num">03</span><span class="cap">Dahlia, up close<em>One bloom from the bench</em></span></figcaption>
+      </figure>
+
+      <figure class="work-item reveal">
+        <div class="work-media">
+          <img src="assets/work-bar-flowers.webp" width="900" height="1200" loading="lazy" alt="Blush and cream flowers in a vase beside wine bottles and candles on a bar">
+        </div>
+        <figcaption><span class="num">04</span><span class="cap">Flowers for the bar<em>Blush and cream beside the wine</em></span></figcaption>
+      </figure>
+
+      <figure class="work-item reveal">
+        <div class="work-media">
+          <img src="assets/work-table-arrangement.webp" width="720" height="900" loading="lazy" alt="Coral, pink and orange flowers arranged in white pedestal vases on a wooden table">
+        </div>
+        <figcaption><span class="num">05</span><span class="cap">Color on the table<em>Coral, pink and orange</em></span></figcaption>
+      </figure>
+
+      <figure class="work-item reveal">
+        <div class="work-media">
+          <img src="assets/work-home-flowers.webp" width="1000" height="1333" loading="lazy" alt="White ranunculus and white blossoms in a vase on a wooden table beside small white pumpkins">
+        </div>
+        <figcaption><span class="num">06</span><span class="cap">Work brought home<em>White blooms and autumn pumpkins</em></span></figcaption>
+      </figure>
+
+      <figure class="work-item reveal">
+        <div class="work-media">
+          <img src="assets/work-garden-urns.webp" width="720" height="900" loading="lazy" alt="Two garden urns filled with pink and white flowers on a lawn before a ceremony">
+        </div>
+        <figcaption><span class="num">07</span><span class="cap">At the garden entrance<em>Two urns, pink and white</em></span></figcaption>
+      </figure>
+
+      <figure class="work-item reveal">
+        <div class="work-media">
+          <img src="assets/work-bench-flowers.webp" width="720" height="720" loading="lazy" alt="Peach, lilac and cream flowers arranged on a wooden bench with purple shears">
+        </div>
+        <figcaption><span class="num">08</span><span class="cap">Peach and lilac<em>On the bench, shears nearby</em></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="work-foot reveal">
+      <p>More from the season lives on Instagram.</p>
+      <a class="text-link" href="https://www.instagram.com/tt.floral/" target="_blank" rel="noopener">@tt.floral <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <!-- Interlude -->
+  <section class="interlude" aria-labelledby="interlude-title">
+    <div class="wrap">
+      <figure class="reveal">
+        <img src="assets/evergreen-autumn.webp" width="1200" height="800" loading="lazy" alt="Golden autumn trees against a blue sky in Evergreen, Colorado">
+        <figcaption>Autumn in Evergreen, Colorado.</figcaption>
+      </figure>
+      <div class="interlude-copy reveal">
+        <p class="eyebrow"><span>Out of town · Colorado</span></p>
+        <h2 id="interlude-title">Mountain weekends, <em>with a plan B.</em></h2>
+        <p>Some weekends take the work out of Denver, to mountain weddings and days like the one at the Garden of the Gods when the rain rolled in. Taylor’s caption for that one was simply “rain plan execution,” which tells you most of what you need to know.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <figure class="about-figure reveal">
+        <img src="assets/taylor-field.webp" width="1100" height="1100" loading="lazy" alt="Taylor arranging white and pink flowers outdoors in a field, with buckets and blooms set out on the grass">
+        <figcaption>Field work, before the weekend.</figcaption>
+      </figure>
+      <div class="about-copy reveal">
+        <p class="eyebrow"><span>02 / About Taylor</span></p>
+        <blockquote>
+          <p id="about-title">“Just a florist in her <em>natural habitat.</em>”</p>
+          <cite>Taylor Tolibas, on Instagram</cite>
+        </blockquote>
+        <p>Taylor Tolibas is a freelance florist based in Denver, Colorado. Her work centers on weddings: garden ceremonies, mountain celebrations, and the tables, bars and small corners in between. The photos here show plenty of trimming stems, sorting buckets, and bringing a few blooms home for the table.</p>
+        <p>She often works alongside <strong>@provisionfloral</strong>, and shares flowers, setups and workdays on Instagram at <a href="https://www.instagram.com/tt.floral/" target="_blank" rel="noopener">@tt.floral</a>.</p>
+        <dl class="facts">
+          <div>
+            <dt>Based in</dt>
+            <dd>Denver, Colorado</dd>
+          </div>
+          <div>
+            <dt>Work</dt>
+            <dd>Wedding florals, tablescapes, bar and home arrangements</dd>
+          </div>
+          <div>
+            <dt>Often alongside</dt>
+            <dd>@provisionfloral</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span>03 / Inquiries</span></p>
+      <h2 id="contact-title" class="reveal">Planning something? <em>Start with an email.</em></h2>
+      <div class="contact-grid">
+        <div class="contact-lead-wrap reveal">
+          <p class="contact-lead">For wedding flowers, tablescapes or an arrangement at home, email Taylor with your date and a little about the day. There is no form here; a note in your own words works best.</p>
+          <div class="contact-actions">
+            <a class="btn btn-clay btn-email" href="mailto:tntolibas@gmail.com?subject=Floral%20inquiry%20for%20tt.floral">tntolibas@gmail.com <span class="arr" aria-hidden="true">↗</span></a>
+            <button class="copy-btn" id="copy-email" type="button" data-email="tntolibas@gmail.com">Copy email address</button>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="contact-panel reveal">
+          <h3>Helpful in a first email</h3>
+          <ul>
+            <li>Your date, venue or location, and whether it is indoors or out</li>
+            <li>What you have in mind: ceremony flowers, reception tables, the bar, or something smaller</li>
+            <li>Colors, flowers or images you have saved</li>
+          </ul>
+          <p class="panel-note">More comfortable in the DMs? Send a message on Instagram at <a href="https://www.instagram.com/tt.floral/" target="_blank" rel="noopener">@tt.floral</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="footer-mark" href="#top" aria-label="tt.floral, back to top">tt.<em>floral</em></a>
+      <div class="footer-cols">
+        <div>
+          <h4>Get in touch</h4>
+          <p><a href="mailto:tntolibas@gmail.com">tntolibas@gmail.com</a><br><a href="https://www.instagram.com/tt.floral/" target="_blank" rel="noopener">Instagram @tt.floral</a></p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <p><a href="#work">Selected work</a><br><a href="#about">About Taylor</a><br><a href="#contact">Inquiries</a></p>
+        </div>
+        <div>
+          <h4>Based in</h4>
+          <p>Denver, Colorado<br>United States</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p><strong>Concept demo, not the official website of tt.floral.</strong> Photos are from the public @tt.floral Instagram profile. No real inquiries are taken through this page.</p>
+      <p class="credit">Concept by Kresna Studio · <span id="year">2026</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  /* Sticky header border */
+  var header = document.getElementById('site-header');
+  function onScroll() {
+    if (header) header.classList.toggle('is-stuck', window.scrollY > 6);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Mobile menu */
+  var menu = document.getElementById('menu');
+  var openBtn = document.getElementById('menu-open');
+  var closeBtn = document.getElementById('menu-close');
+  if (menu && openBtn && typeof menu.showModal === 'function') {
+    openBtn.addEventListener('click', function () { menu.showModal(); });
+    closeBtn.addEventListener('click', function () { menu.close(); });
+    menu.addEventListener('click', function (e) { if (e.target === menu) menu.close(); });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { menu.close(); });
+    });
+    menu.addEventListener('close', function () { openBtn.focus(); });
+  } else if (openBtn) {
+    openBtn.hidden = true;
+  }
+
+  /* Reveal on scroll */
+  var items = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduce) {
+    items.forEach(function (el) { el.classList.add('will-reveal'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Copy email */
+  var copyBtn = document.getElementById('copy-email');
+  var status = document.getElementById('copy-status');
+  if (copyBtn && status) {
+    var label = copyBtn.textContent;
+    var timer;
+    copyBtn.addEventListener('click', function () {
+      var email = copyBtn.getAttribute('data-email');
+      function done() {
+        copyBtn.textContent = 'Copied to clipboard';
+        status.textContent = 'Email address copied: ' + email;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          copyBtn.textContent = label;
+          status.textContent = '';
+        }, 3500);
+      }
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = email;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) { done(); return; }
+        } catch (err) {}
+        status.textContent = 'Copy did not work here. The address is ' + email;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  /* Footer year */
+  var year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
